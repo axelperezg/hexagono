@@ -257,8 +257,8 @@
                     <p class="mt-14 flex items-center gap-3 border-t border-hex-navy/50 pt-8 text-white/65">
                         <img src="{{ asset('images/brand/hexagono-isologo-solido.png') }}" alt="" class="size-8 shrink-0">
                         <span>
-                            <span class="font-semibold text-white">Por qué HEXÁGONO:</span>
-                            rigor metodológico, lectura estratégica y resultados presentados con claridad.
+                            <span class="block font-semibold text-white">¿Por qué HEXÁGONO?</span>
+                            <span class="block">Rigor metodológico, lectura estratégica y resultados presentados con claridad.</span>
                         </span>
                     </p>
                 </div>
