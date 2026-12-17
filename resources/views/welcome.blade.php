@@ -237,28 +237,31 @@
         </section>
 
         {{-- ============================== METODOLOGÍA ============================== --}}
-        <section id="metodologia" class="scroll-mt-20 bg-hex-navy/5 py-20 dark:bg-hex-navy/20">
-            <div class="mx-auto max-w-6xl px-6">
-                <p class="text-sm font-semibold text-hex-cyan">Metodología</p>
-                <h2 class="mt-3 text-3xl font-semibold tracking-tight text-hex-navy dark:text-white">Un proceso claro, de la pregunta a la decisión</h2>
+        {{-- Siempre oscura, en modo claro y oscuro: azul marino al 20% sobre negro --}}
+        <section id="metodologia" class="scroll-mt-20 bg-hex-black text-white/80">
+            <div class="bg-hex-navy/20 py-20">
+                <div class="mx-auto max-w-6xl px-6">
+                    <p class="text-sm font-semibold text-hex-cyan">Metodología</p>
+                    <h2 class="mt-3 text-3xl font-semibold tracking-tight text-white">Un proceso claro, de la pregunta a la decisión</h2>
 
-                <ol class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-                    @foreach ($methodologySteps as $step)
-                        <li class="reveal">
-                            <span class="inline-block rounded-full border border-hex-cyan px-4 py-1 text-xs font-semibold text-hex-navy dark:text-hex-cyan">Paso {{ $loop->iteration }}</span>
-                            <h3 class="mt-4 text-lg font-semibold text-hex-navy dark:text-white">{{ $step['title'] }}</h3>
-                            <p class="mt-2 text-sm leading-relaxed text-hex-black/70 dark:text-white/65">{{ $step['text'] }}</p>
-                        </li>
-                    @endforeach
-                </ol>
+                    <ol class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+                        @foreach ($methodologySteps as $step)
+                            <li class="reveal">
+                                <span class="inline-block rounded-full border border-hex-cyan px-4 py-1 text-xs font-semibold text-hex-cyan">Paso {{ $loop->iteration }}</span>
+                                <h3 class="mt-4 text-lg font-semibold text-white">{{ $step['title'] }}</h3>
+                                <p class="mt-2 text-sm leading-relaxed text-white/65">{{ $step['text'] }}</p>
+                            </li>
+                        @endforeach
+                    </ol>
 
-                <p class="mt-14 flex items-center gap-3 border-t border-hex-navy/15 pt-8 text-hex-black/70 dark:border-hex-navy/50 dark:text-white/65">
-                    <img src="{{ asset('images/brand/hexagono-isologo-solido.png') }}" alt="" class="size-8 shrink-0">
-                    <span>
-                        <span class="font-semibold text-hex-navy dark:text-white">Por qué HEXÁGONO:</span>
-                        rigor metodológico, lectura estratégica y resultados presentados con claridad.
-                    </span>
-                </p>
+                    <p class="mt-14 flex items-center gap-3 border-t border-hex-navy/50 pt-8 text-white/65">
+                        <img src="{{ asset('images/brand/hexagono-isologo-solido.png') }}" alt="" class="size-8 shrink-0">
+                        <span>
+                            <span class="font-semibold text-white">Por qué HEXÁGONO:</span>
+                            rigor metodológico, lectura estratégica y resultados presentados con claridad.
+                        </span>
+                    </p>
+                </div>
             </div>
         </section>
 
