@@ -1,149 +1,33 @@
 /**
- * Microinteractions for the Hexágono Research landing page
- * (resources/views/welcome.blade.php).
+ * Microinteractions for the Hexágono landing pages
+ * (resources/views/welcome.blade.php and resources/views/pixelart.blade.php).
  *
- * Plain JavaScript, no framework: a subtle animated hexagon honeycomb
- * canvas behind the hero, a header that solidifies on scroll,
+ * Plain JavaScript, no framework: a light/dark theme toggle,
  * scroll-triggered fade-ins, a mobile nav toggle, and a fetch()-based
  * contact form submit that shows success/validation errors without a
  * full page reload.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-    initHoneycombCanvas();
-    initHeaderScrollState();
+    initThemeToggle();
     initMobileNav();
     initScrollReveal();
     initContactForm();
 });
 
 /**
- * Draws a grid of pointy-top hexagons (echoing the brand mark) tiling the
- * hero background, each gently breathing in and out of brightness on its
- * own phase so the honeycomb reads as quietly "alive" without being
- * flashy. Skipped entirely when the visitor prefers reduced motion.
+ * Switches between light and dark mode and remembers the choice in
+ * localStorage. The initial theme is applied before first paint by an
+ * inline script in the page <head>, so this only handles the toggle.
  */
-function initHoneycombCanvas() {
-    const canvas = document.getElementById('honeycomb-canvas');
+function initThemeToggle() {
+    document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+        button.addEventListener('click', () => {
+            const isDark = document.documentElement.classList.toggle('dark');
 
-    if (!canvas) {
-        return;
-    }
-
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const ctx = canvas.getContext('2d');
-
-    if (!ctx || prefersReducedMotion) {
-        return;
-    }
-
-    const hexSize = 32; // center-to-vertex radius
-    const hexGap = 2; // shrinks each drawn hexagon slightly so cell edges read as separate
-
-    /** @type {{x: number, y: number, phase: number, speed: number}[]} */
-    let cells = [];
-    let width = 0;
-    let height = 0;
-
-    function buildGrid() {
-        const hexWidth = Math.sqrt(3) * hexSize;
-        const vertSpacing = hexSize * 1.5;
-        const cols = Math.ceil(width / hexWidth) + 2;
-        const rows = Math.ceil(height / vertSpacing) + 2;
-
-        const grid = [];
-
-        for (let row = -1; row < rows; row++) {
-            const y = row * vertSpacing;
-            const xOffset = row % 2 !== 0 ? hexWidth / 2 : 0;
-
-            for (let col = -1; col < cols; col++) {
-                grid.push({
-                    x: col * hexWidth + xOffset,
-                    y,
-                    phase: Math.random() * Math.PI * 2,
-                    speed: 0.3 + Math.random() * 0.5,
-                });
-            }
-        }
-
-        return grid;
-    }
-
-    function resize() {
-        width = canvas.clientWidth;
-        height = canvas.clientHeight;
-        canvas.width = width * window.devicePixelRatio;
-        canvas.height = height * window.devicePixelRatio;
-        ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
-
-        cells = buildGrid();
-    }
-
-    function tracePath(x, y, size) {
-        ctx.beginPath();
-
-        for (let i = 0; i < 6; i++) {
-            const angle = ((Math.PI * 2) / 6) * i - Math.PI / 2;
-            const px = x + size * Math.cos(angle);
-            const py = y + size * Math.sin(angle);
-
-            if (i === 0) {
-                ctx.moveTo(px, py);
-            } else {
-                ctx.lineTo(px, py);
-            }
-        }
-
-        ctx.closePath();
-    }
-
-    /**
-     * @param {number} now DOMHighResTimeStamp from requestAnimationFrame
-     */
-    function step(now) {
-        const t = now / 1000;
-        ctx.clearRect(0, 0, width, height);
-
-        for (const cell of cells) {
-            const pulse = (Math.sin(t * cell.speed + cell.phase) + 1) / 2; // 0..1
-
-            tracePath(cell.x, cell.y, hexSize - hexGap);
-            ctx.strokeStyle = `rgba(74, 158, 255, ${0.04 + pulse * 0.12})`;
-            ctx.lineWidth = 1;
-            ctx.stroke();
-
-            if (pulse > 0.82) {
-                ctx.fillStyle = `rgba(74, 158, 255, ${(pulse - 0.82) * 0.5})`;
-                ctx.fill();
-            }
-        }
-
-        requestAnimationFrame(step);
-    }
-
-    resize();
-    window.addEventListener('resize', resize);
-    requestAnimationFrame(step);
-}
-
-/**
- * Swaps the header from transparent to a solid, blurred panel once the
- * page has scrolled past the hero.
- */
-function initHeaderScrollState() {
-    const header = document.getElementById('site-header');
-
-    if (!header) {
-        return;
-    }
-
-    const applyState = () => {
-        header.classList.toggle('is-scrolled', window.scrollY > 24);
-    };
-
-    applyState();
-    window.addEventListener('scroll', applyState, { passive: true });
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
+    });
 }
 
 /**
@@ -289,12 +173,14 @@ function setStatus(box, type, message) {
         return;
     }
 
+    // Each page can set its own colors with data-success-class /
+    // data-error-class on the status box; these are the defaults.
+    const successClasses = (box.dataset.successClass ?? 'text-electric border-electric/30').split(' ');
+    const errorClasses = (box.dataset.errorClass ?? 'text-red-400 border-red-400/30').split(' ');
+
     box.textContent = message ?? '';
-    box.classList.remove('hidden', 'text-red-400', 'text-electric', 'border-red-400/30', 'border-electric/30');
-    box.classList.add(
-        type === 'success' ? 'text-electric' : 'text-red-400',
-        type === 'success' ? 'border-electric/30' : 'border-red-400/30'
-    );
+    box.classList.remove('hidden', ...successClasses, ...errorClasses);
+    box.classList.add(...(type === 'success' ? successClasses : errorClasses));
 }
 
 /**
