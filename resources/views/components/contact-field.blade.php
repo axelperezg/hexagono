@@ -10,10 +10,10 @@
 @props(['name', 'label', 'type' => 'text'])
 
 <div>
-    <label for="{{ $name }}" class="mb-2 block text-sm font-medium text-zinc-300">
+    <label for="{{ $name }}" class="mb-2 block text-sm font-medium text-hex-navy dark:text-white/90">
         {{ $label }}
         @if ($attributes->has('required'))
-            <span class="text-electric" aria-hidden="true">*</span>
+            <span class="text-hex-cyan" aria-hidden="true">*</span>
         @endif
     </label>
     <input
@@ -22,9 +22,9 @@
         type="{{ $type }}"
         value="{{ old($name) }}"
         aria-describedby="{{ $name }}-error"
-        {{ $attributes->merge(['class' => 'w-full rounded-sm border border-white/15 bg-ink px-3 py-2.5 text-sm text-white outline-none transition focus:border-electric focus:ring-1 focus:ring-electric']) }}
+        {{ $attributes->merge(['class' => 'w-full rounded-md border border-hex-navy/25 bg-white px-3 py-2.5 text-sm text-hex-black outline-none transition placeholder:text-hex-black/40 focus:border-hex-cyan focus:ring-2 focus:ring-hex-cyan/30 dark:border-hex-navy dark:bg-hex-black dark:text-white dark:placeholder:text-white/40']) }}
     >
-    <p id="{{ $name }}-error" data-error-for="{{ $name }}" class="mt-1.5 text-xs text-red-400 {{ $errors->has($name) ? '' : 'hidden' }}">
+    <p id="{{ $name }}-error" data-error-for="{{ $name }}" class="mt-1.5 text-xs text-red-600 dark:text-red-400 {{ $errors->has($name) ? '' : 'hidden' }}">
         {{ $errors->first($name) }}
     </p>
 </div>

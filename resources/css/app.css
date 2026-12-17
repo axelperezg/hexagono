@@ -27,11 +27,16 @@
     --color-accent-content: var(--color-neutral-800);
     --color-accent-foreground: var(--color-white);
 
-    /* Hexágono Research marketing site (resources/views/welcome.blade.php).
-       A single cold accent used sparingly against a near-black backdrop. */
+    /* Paleta de la marca Hexágono, usada en la landing (resources/views/welcome.blade.php). */
+    --color-hex-navy: #234678;
+    --color-hex-cyan: #00b7ff;
+    --color-hex-black: #000000;
+
+    /* Tono más oscuro del azul marino, solo para el hover de los botones. */
+    --color-hex-navy-dark: #1a355b;
+
+    /* Acento de la variante pixel art (resources/views/pixelart.blade.php). */
     --color-electric: #4a9eff;
-    --color-ink: #0a0a0a;
-    --color-panel: #111111;
 
     /* Pixel-art variant of the landing page (resources/views/pixelart.blade.php).
        Fonts are loaded from Bunny Fonts in that view's <head>. */
@@ -82,9 +87,8 @@ select:focus[data-flux-control] {
 } */
 
 /* -------------------------------------------------------------------------
-   Hexágono Research landing page (resources/views/welcome.blade.php)
-   Sober, data-infrastructure microinteractions: scroll fade-ins and a
-   thin underline that draws itself on hover. Driven by resources/js/landing.js.
+   Landing pages (resources/views/welcome.blade.php and pixelart.blade.php)
+   Scroll fade-ins driven by resources/js/landing.js.
    ------------------------------------------------------------------------- */
 
 /* Elements start hidden/offset and are revealed by adding .is-visible
@@ -98,52 +102,6 @@ select:focus[data-flux-control] {
 .reveal.is-visible {
     opacity: 1;
     transform: translateY(0);
-}
-
-/* A thin line that draws itself left-to-right on hover/focus. */
-.underline-draw {
-    position: relative;
-}
-
-.underline-draw::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: -0.25rem;
-    width: 100%;
-    height: 1px;
-    background: var(--color-electric);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s ease;
-}
-
-.underline-draw:hover::after,
-.underline-draw:focus-visible::after {
-    transform: scaleX(1);
-}
-
-/* Header starts fully transparent over the hero and solidifies once the
-   page scrolls (toggled by resources/js/landing.js). */
-#site-header {
-    background-color: transparent;
-    border-bottom: 1px solid transparent;
-    backdrop-filter: none;
-    transition: background-color 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
-}
-
-#site-header.is-scrolled {
-    background-color: color-mix(in oklab, var(--color-ink) 88%, transparent);
-    border-bottom-color: color-mix(in oklab, white 8%, transparent);
-    backdrop-filter: blur(8px);
-}
-
-/* Faint grid backdrop used behind sections to suggest infrastructure/data. */
-.grid-backdrop {
-    background-image:
-        linear-gradient(to right, color-mix(in oklab, white 6%, transparent) 1px, transparent 1px),
-        linear-gradient(to bottom, color-mix(in oklab, white 6%, transparent) 1px, transparent 1px);
-    background-size: 48px 48px;
 }
 
 /* -------------------------------------------------------------------------
