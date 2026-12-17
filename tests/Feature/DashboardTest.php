@@ -19,7 +19,7 @@ test('authenticated users can visit the dashboard', function () {
 
     $response = $this->get(route('dashboard'));
     $response->assertOk();
-    $response->assertSee(asset('logo-ci.png'), false);
+    $response->assertSee(asset('images/brand/hexagono-logo.png'), false);
 });
 
 test('the dashboard defaults to the current fiscal year and counts only that year\'s opportunities', function () {

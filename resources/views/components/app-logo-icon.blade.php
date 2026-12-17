@@ -1,1 +1,1 @@
-<img src="{{ asset('logo-ci.png') }}" alt="" width="251" height="192" {{ $attributes }}>
+<img src="{{ asset('images/brand/hexagono-isologo-solido.png') }}" alt="" width="673" height="700" {{ $attributes }}>
